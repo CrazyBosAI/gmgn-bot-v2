@@ -54,6 +54,19 @@ body {
   color: var(--muted);
 }
 
+.sim-badge {
+  display: inline-block;
+  margin: 0.55rem 0 0;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid rgba(15, 122, 85, 0.25);
+}
+
 .brand-block h1 {
   margin: 0.2rem 0 0;
   font-size: clamp(2rem, 4vw, 3rem);

@@ -35,6 +35,8 @@ function render(state) {
     ? `Running · ${state.mode}`
     : `${state.status} · ${state.mode}`;
   $("modeValue").textContent = state.mode;
+  const sim = state.simulationLabel || "paper simulation";
+  $("simBadge").textContent = sim;
   $("equityValue").textContent = money(state.equityUsd);
   $("cashValue").textContent = money(state.cashUsd);
   $("realizedValue").textContent = money(state.realizedPnlUsd);
@@ -120,7 +122,9 @@ function render(state) {
         .join("")
     : `<li class="muted">No logs yet</li>`;
 
-  $("metaLine").textContent = `Auto-refresh 3s · last scan ${shortTime(state.lastScanAt)} · poll ${state.pollIntervalMs}ms · client ${state.clientKind}`;
+  const tickBit =
+    state.simulationTick != null ? ` · sim tick ${state.simulationTick}` : "";
+  $("metaLine").textContent = `${sim} · auto-refresh 3s · last scan ${shortTime(state.lastScanAt)} · poll ${state.pollIntervalMs}ms · client ${state.clientKind}${tickBit}`;
 }
 
 function escapeHtml(s) {

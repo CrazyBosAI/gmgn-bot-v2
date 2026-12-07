@@ -2,6 +2,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Chain } from "../types/index.js";
+import { cloneDefaultConfig } from "./defaults.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -74,10 +75,15 @@ function deepMerge<T extends Record<string, unknown>>(base: T, over: Partial<T>)
 export function loadConfig(configPath?: string): BotConfig {
   const defaultPath = resolve(__dirname, "../../config/default.json");
   const path = configPath ? resolve(configPath) : defaultPath;
-  if (!existsSync(path)) {
+  let raw: BotConfig;
+  if (existsSync(path)) {
+    raw = JSON.parse(readFileSync(path, "utf8")) as BotConfig;
+  } else if (configPath) {
     throw new Error(`Config not found: ${path}`);
+  } else {
+    // Serverless / bundled: no disk — use inlined defaults
+    raw = cloneDefaultConfig();
   }
-  const raw = JSON.parse(readFileSync(path, "utf8")) as BotConfig;
 
   // Env overrides (never persist secrets into config objects that get logged)
   if (process.env.GMGN_WALLET_ADDRESS) {

@@ -42,6 +42,9 @@ export interface DashboardState {
   };
   recentSignals: Signal[];
   recentLogs: ReturnType<Logger["recent"]>;
+  simulationLabel?: string;
+  simulationTick?: number;
+  simulationNote?: string;
 }
 
 export class BotEngine {
@@ -136,12 +139,21 @@ export class BotEngine {
     };
   }
 
-  async runOnce(): Promise<void> {
+  async runOnce(opts?: { rng?: () => number; nowMs?: number }): Promise<void> {
+    const rand = opts?.rng ?? Math.random;
     // Nudge paper prices so TP/SL and marks move over time
     if (this.client instanceof MockGmgnClient) {
       for (const p of this.portfolio.getOpenPositions()) {
-        const drift = (Math.random() - 0.48) * 0.04; // slight upward bias
+        const drift = (rand() - 0.48) * 0.04; // slight upward bias
         this.client.bumpPrice(p.tokenAddress, drift);
+      }
+    }
+    if (opts?.nowMs != null) {
+      for (const p of this.portfolio.getOpenPositions()) {
+        // Keep openedAt stable relative to simulated clock when replaying
+        if (!Number.isFinite(p.openedAt) || p.openedAt > opts.nowMs) {
+          p.openedAt = opts.nowMs;
+        }
       }
     }
 

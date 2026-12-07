@@ -58,6 +58,9 @@ async function main(): Promise<void> {
 
       if (url.pathname === "/api/status" || url.pathname === "/api/health") {
         const state = await engine.getDashboardState();
+        state.simulationLabel = "paper simulation";
+        state.simulationNote =
+          "Local live paper loop — mock market only, no API keys.";
         const body = JSON.stringify(state);
         res.writeHead(200, {
           "Content-Type": "application/json; charset=utf-8",
