@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GMGN Paper Bot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true"></div>
+    <header class="top">
+      <div class="brand-block">
+        <p class="eyebrow">GMGN · Solana</p>
+        <h1>Paper Bot</h1>
+      </div>
+      <div class="status-pill" id="statusPill">
+        <span class="dot" id="statusDot"></span>
+        <span id="statusText">Connecting…</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-metrics" aria-label="Account summary">
+        <div>
+          <p class="label">Mode</p>
+          <p class="value" id="modeValue">paper</p>
+        </div>
+        <div>
+          <p class="label">Equity</p>
+          <p class="value mono" id="equityValue">—</p>
+        </div>
+        <div>
+          <p class="label">Cash</p>
+          <p class="value mono" id="cashValue">—</p>
+        </div>
+        <div>
+          <p class="label">Realized P&amp;L</p>
+          <p class="value mono" id="realizedValue">—</p>
+        </div>
+        <div>
+          <p class="label">Unrealized P&amp;L</p>
+          <p class="value mono" id="unrealizedValue">—</p>
+        </div>
+      </section>
+
+      <p class="subline">
+        Read-only paper dashboard. Live trading controls are intentionally absent.
+        Sample mock-market data — no API key required.
+      </p>
+
+      <div class="grid">
+        <section>
+          <h2>Open positions</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Symbol</th>
+                  <th>Size</th>
+                  <th>Entry</th>
+                  <th>TP</th>
+                  <th>SL</th>
+                  <th>Opened</th>
+                </tr>
+              </thead>
+              <tbody id="openBody">
+                <tr><td colspan="6" class="muted">Waiting for first scan…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <h2>Risk &amp; kill switch</h2>
+          <dl class="risk-list" id="riskList"></dl>
+        </section>
+
+        <section class="wide">
+          <h2>Closed trades</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Symbol</th>
+                  <th>P&amp;L</th>
+                  <th>Exit</th>
+                  <th>Reason</th>
+                  <th>Closed</th>
+                </tr>
+              </thead>
+              <tbody id="closedBody">
+                <tr><td colspan="5" class="muted">None yet</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <h2>Recent signals</h2>
+          <ul class="feed" id="signalFeed"></ul>
+        </section>
+
+        <section>
+          <h2>Recent logs</h2>
+          <ul class="feed mono-feed" id="logFeed"></ul>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <span id="metaLine">Auto-refresh every 3s</span>
+      <span>Strategy: <span id="strategyName">—</span></span>
+    </footer>
+    <script src="/app.js"></script>
+  </body>
+</html>

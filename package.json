@@ -1,0 +1,25 @@
+{
+  "name": "gmgn-paper-bot",
+  "version": "0.2.0",
+  "description": "GMGN Solana paper trading bot with live read-only dashboard",
+  "type": "module",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc && node scripts/copy-public.mjs",
+    "start": "node dist/server.js",
+    "dev": "tsx src/server.ts",
+    "paper": "tsx src/index.ts --mode paper",
+    "test": "tsx --test tests/**/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": ["gmgn", "solana", "paper-trading", "dashboard"],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}
